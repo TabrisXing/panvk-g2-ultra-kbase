@@ -1,0 +1,47 @@
+Vendored kbase UAPI headers
+===========================
+
+These two headers are the only ones the kbase KMD backend needs; they are
+copied verbatim from the public GPL DDK UAPI shipped by Arm's kbase kernel
+driver.
+
+  source   android.googlesource.com/kernel/google-modules/gpu
+           branch android17-6.18-gs101
+           commit b48e56cb15148e6d9ec2959d24f9e3f7294c37cf
+           DDK r52p0-00eac0, BASE_UK_VERSION 1.33
+
+  device   the XRING O3 sample reports kbase UAPI 1.39, so the backend accepts
+           any UAPI >= 1.25 rather than requiring exactly 1.33.
+
+Included as "kbase-uapi/gpu/arm/midgard/mali_kbase_ioctl.h" with MALI_USE_CSF
+defined, which selects csf/mali_kbase_csf_ioctl.h over the legacy JM header.
+
+Do not edit; re-copy from the source above if a newer DDK is needed.
+
+Vendored CSF register map
+=========================
+
+`../mali_kbase_csf_registers.h` is the kernel's CSF register map (GPL-2.0
+WITH Linux-syscall-note, (C) ARM).  It is *not* UAPI, but it is the only
+public source for the two user-visible pages of a kbase CS queue: the
+`CS_USER_INPUT_BLOCK` / `CS_USER_OUTPUT_BLOCK` register offsets that the
+kernel itself writes in `csf/mali_kbase_csf.c:init_user_io_pages()`.
+
+  source   android.googlesource.com/kernel/google-modules/gpu
+           branch android17-6.18-gs101
+           commit b48e56cb15148e6d9ec2959d24f9e3f7294c37cf
+           path   mali_kbase/csf/mali_kbase_csf_registers.h
+           md5    71198f6738776757bef9eace353c37a8
+
+The copy kept here is instead the one from
+
+  source   github.com/wonderkast02/panvk-g720-kbase-csf
+           path   src/panfrost/lib/kmod/mali_kbase_csf_registers.h
+           md5    31dcbaa4fc6891490dc80d450d76dd1f
+
+because it is 43 diff lines newer (2018-2025 copyright, a few extra
+registers) and it is the copy that actually shipped in a working kbase
+bring-up.  Every offset this backend depends on is byte-identical in both
+copies -- see probe/docs/kbase-submit-sync-design.md section 1.2.
+
+Do not edit; re-copy from either source above.
